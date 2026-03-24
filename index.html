@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Offshore Wind Repowering | Policy Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d2040;
+    --ocean: #1a3a6b;
+    --steel: #2a5298;
+    --sky: #4a90e2;
+    --teal: #0db4b9;
+    --mint: #38ef7d;
+    --amber: #f5a623;
+    --rose: #e84855;
+    --cream: #f0ece2;
+    --text: #e8f0fe;
+    --muted: #8a9fc0;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --glow-blue: rgba(74,144,226,0.2);
+    --glow-teal: rgba(13,180,185,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(42,82,152,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(13,180,185,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--teal), var(--sky));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .nav-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    text-decoration: none;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--text);
+    background: var(--card);
+  }
+
+  .nav-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    background: rgba(13,180,185,0.15);
+    color: var(--teal);
+    border: 1px solid rgba(13,180,185,0.3);
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* MAIN */
+  main { position: relative; z-index: 1; }
+
+  section {
+    padding: 5rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  section.full { max-width: 100%; padding: 5rem 3rem; }
+
+  /* HERO */
+  .hero {
+    padding: 7rem 3rem 5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #c8d8f0 60%, var(--teal) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .hero-meta strong { color: var(--text); }
+
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--sky));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .kpi-card:hover { transform: translateY(-4px); border-color: rgba(74,144,226,0.3); }
+  .kpi-card:hover::before { opacity: 1; }
+
+  .kpi-card.accent { background: linear-gradient(135deg, rgba(13,180,185,0.1), rgba(74,144,226,0.05)); border-color: rgba(13,180,185,0.25); }
+  .kpi-card.accent::before { opacity: 1; }
+
+  .kpi-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-card.accent .kpi-value { color: var(--teal); }
+
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 16px;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* FARMS TABLE SECTION */
+  .farms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .farm-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .farm-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--glow-teal), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .farm-card:hover, .farm-card.selected {
+    border-color: rgba(13,180,185,0.4);
+    transform: translateY(-3px);
+  }
+
+  .farm-card:hover::after, .farm-card.selected::after { opacity: 1; }
+
+  .farm-card.selected { box-shadow: 0 0 0 1px rgba(13,180,185,0.4), 0 8px 32px rgba(13,180,185,0.1); }
+
+  .farm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .farm-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .farm-age {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background: rgba(245,166,35,0.15);
+    color: var(--amber);
+    border-radius: 20px;
+    border: 1px solid rgba(245,166,35,0.25);
+    font-weight: 600;
+  }
+
+  .farm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .farm-stat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .farm-stat-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .farm-bar {
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .farm-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .farm-bar-track {
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .farm-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--steel), var(--teal));
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* SCENARIO EXPLORER */
+  .scenario-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .scenario-controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: sticky;
+    top: 84px;
+  }
+
+  .control-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .control-label:first-child { margin-top: 0; }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-option {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .btn-option:hover { border-color: rgba(74,144,226,0.3); color: var(--text); background: rgba(74,144,226,0.06); }
+
+  .btn-option.active {
+    background: linear-gradient(135deg, rgba(42,82,152,0.4), rgba(13,180,185,0.15));
+    border-color: rgba(74,144,226,0.5);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .slider-wrap { margin-top: 0.5rem; }
+
+  .slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--sky));
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+  .slider-value {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .slider-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  /* CHART AREA */
+  .scenario-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: all 0.3s;
+  }
+
+  .result-card.positive { border-color: rgba(56,239,125,0.25); background: rgba(56,239,125,0.05); }
+  .result-card.negative { border-color: rgba(232,72,85,0.25); background: rgba(232,72,85,0.05); }
+  .result-card.neutral { border-color: rgba(245,166,35,0.25); background: rgba(245,166,35,0.05); }
+
+  .result-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-card.positive .result-value { color: #38ef7d; }
+  .result-card.negative .result-value { color: #e84855; }
+  .result-card.neutral .result-value { color: var(--amber); }
+
+  .result-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* CHART */
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .chart-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* SVG CHARTS */
+  svg text { font-family: 'DM Sans', sans-serif; }
+
+  /* VIABILITY COMPARISON */
+  .viability-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .viability-card {
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .viability-card.bad { background: rgba(232,72,85,0.08); border-color: rgba(232,72,85,0.2); }
+  .viability-card.mixed { background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.2); }
+  .viability-card.good { background: rgba(56,239,125,0.08); border-color: rgba(56,239,125,0.2); }
+
+  .viability-scenario {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .viability-card.bad .viability-scenario { color: #e84855; }
+  .viability-card.mixed .viability-scenario { color: var(--amber); }
+  .viability-card.good .viability-scenario { color: #38ef7d; }
+
+  .viability-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .viability-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+
+  .viability-row:last-child { border-bottom: none; }
+
+  .viability-metric { color: var(--muted); }
+
+  .viability-npv {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 0.88rem;
+  }
+
+  .npv-pos { color: #38ef7d; }
+  .npv-neg { color: #e84855; }
+  .npv-warn { color: var(--amber); }
+
+  .viability-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+
+  .badge-bad { background: rgba(232,72,85,0.2); color: #e84855; border: 1px solid rgba(232,72,85,0.3); }
+  .badge-mixed { background: rgba(245,166,35,0.2); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+  .badge-good { background: rgba(56,239,125,0.2); color: #38ef7d; border: 1px solid rgba(56,239,125,0.3); }
+
+  /* CARBON */
+  .carbon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .carbon-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .carbon-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .carbon-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #38ef7d;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .carbon-label {
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .carbon-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* POLICY RECS */
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+
+  .policy-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .policy-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .policy-card:nth-child(1)::before { background: linear-gradient(90deg, #4a90e2, #0db4b9); }
+  .policy-card:nth-child(2)::before { background: linear-gradient(90deg, #38ef7d, #0db4b9); }
+  .policy-card:nth-child(3)::before { background: linear-gradient(90deg, #f5a623, #e84855); }
+  .policy-card:nth-child(4)::before { background: linear-gradient(90deg, #764ba2, #667eea); }
+  .policy-card:nth-child(5)::before { background: linear-gradient(90deg, #f5a623, #38ef7d); }
+
+  .policy-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(74,144,226,0.3);
+  }
+
+  .policy-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .policy-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .policy-action {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-impact {
+    font-size: 0.72rem;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .tab {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .scenario-wrapper { grid-template-columns: 1fr; }
+    .scenario-controls { position: static; }
+    .policy-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 1.5rem; }
+    section, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+    .viability-grid { grid-template-columns: 1fr; }
+    .carbon-grid { grid-template-columns: 1fr; }
+    .farms-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* TOOLTIP */
+  [data-tip] {
+    position: relative;
+    cursor: help;
+  }
+
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a2d4f;
+    color: var(--text);
+    font-size: 0.72rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  [data-tip]:hover::after { opacity: 1; }
+
+  /* WIND ANIMATION */
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .turbine-blade { transform-origin: 50% 50%; animation: spin-slow 4s linear infinite; }
+
+  /* Progress bar animate */
+  @keyframes fill-bar {
+    from { width: 0; }
+  }
+
+  .animate-bar { animation: fill-bar 1.5s cubic-bezier(0.4,0,0.2,1) forwards; }
+
+  /* Number counter */
+  .count-up { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">⚡</div>
+    <span class="nav-title">UK Offshore Wind Repowering</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#overview">Overview</a>
+    <a class="nav-link" href="#farms">Farm Data</a>
+    <a class="nav-link" href="#scenarios">Financial Model</a>
+    <a class="nav-link" href="#viability">Viability Analysis</a>
+    <a class="nav-link" href="#carbon">Carbon Impact</a>
+    <a class="nav-link" href="#policy">Policy Brief</a>
+  </div>
+  <span class="nav-badge">BISCA Research · July 2025</span>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero" id="overview">
+  <div>
+    <div class="hero-eyebrow">University of Birmingham · Anandadeep (PhD)</div>
+    <h1>Unlocking a New Wave of Clean Energy</h1>
+    <p class="hero-desc">
+      Analysis of 45 UK offshore wind farms reveals a transformative repowering opportunity — and a critical viability gap that integrated policy reforms can close.
+    </p>
+    <div class="hero-meta">
+      <strong>Research Scope:</strong> 45 operational farms · 5 candidate sites · England & Wales · 25-year financial projections
+    </div>
+  </div>
+  <div class="hero-kpis">
+    <div class="kpi-card accent">
+      <div class="kpi-label">Productivity Multiplier</div>
+      <div class="kpi-value count-up" data-target="4.4" data-suffix="×">4.4×</div>
+      <div class="kpi-sub">Modern vs first-gen turbines</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Capacity Added (Scenario 1)</div>
+      <div class="kpi-value">+915</div>
+      <div class="kpi-sub">MW from 5 candidate farms</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Annual CO₂ Saving</div>
+      <div class="kpi-value">640k+</div>
+      <div class="kpi-sub">Tonnes per year</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Carbon Payback</div>
+      <div class="kpi-value">&lt;2</div>
+      <div class="kpi-sub">Years to payback carbon cost</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FARM DATA -->
+<section id="farms" class="fade-in">
+  <div class="section-header">
+    <div class="section-tag">Farm Portfolio</div>
+    <h2>Five Candidate Farms</h2>
+    <p class="section-desc">All exceed 18 years operational age, operating at sub-optimal capacity factors of 29–32% in proven wind resource areas with existing grid connections.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchFarmTab('current', this)">Current Configuration</button>
+    <button class="tab" onclick="switchFarmTab('scenario1', this)">After Repowering (Scenario 1)</button>
+    <button class="tab" onclick="switchFarmTab('scenario2', this)">After Repowering (Scenario 2)</button>
+  </div>
+
+  <div id="farms-current">
+    <div class="farms-grid">
+      <!-- Farm cards injected by JS -->
+    </div>
+    <div class="chart-card" style="margin-top:0">
+      <div class="chart-title">
+        Current Annual Output by Farm (GWh/year)
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#4a90e2"></span>Annual Output</span>
+          <span><span class="legend-dot" style="background:#0db4b9"></span>Capacity Factor</span>
+        </div>
+      </div>
+      <svg id="farm-chart" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <!-- injected by JS -->
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCENARIO EXPLORER -->
+<section id="scenarios" class="fade-in">
+  <div class="section-header">
+    <div class="section-tag">Interactive Financial Model</div>
+    <h2>Scenario Explorer</h2>
+    <p class="section-desc">Adjust the CfD strike price and CAPEX reduction to model financial viability under different policy conditions. Based on Farm 2 (North Hoyle) case study — 270 MW repowered project.</p>
+  </div>
+
+  <div class="scenario-wrapper">
+    <div class="scenario-controls">
+      <div class="control-label">Replacement Scenario</div>
+      <div class="btn-group">
+        <button class="btn-option active" onclick="setScenario(1, this)">Scenario 1: One-for-One (145 turbines → 145 × 9MW)</button>
+        <button class="btn-option" onclick="setScenario(2, this)">Scenario 2: Optimised (~50% fewer, wider spacing)</button>
+      </div>
+
+      <div class="control-label">CfD Strike Price (£/MWh)</div>
+      <div class="slider-wrap">
+        <div class="slider-display" id="price-display">£73</div>
+        <input type="range" class="slider" id="price-slider" min="40" max="120" value="73" oninput="updateModel()">
+        <div class="slider-value"><span>£40</span><span>£120</span></div>
+      </div>
+
+      <div class="control-label">CAPEX Reduction (%)</div>
+      <div class="slider-wrap">
+        <div class="slider-display" id="capex-display">0%</div>
+        <input type="range" class="slider" id="capex-slider" min="0" max="40" value="0" oninput="updateModel()">
+        <div class="slider-value"><span>0%</span><span>40%</span></div>
+      </div>
+
+      <div class="control-label">Preset Scenarios</div>
+      <div class="btn-group">
+        <button class="btn-option" onclick="setPreset(55,0)">Historical (£55, no reform)</button>
+        <button class="btn-option" onclick="setPreset(73,0)">Current Policy (£73, AR6)</button>
+        <button class="btn-option" onclick="setPreset(73,20)">✓ With Reforms (£73 + 20%↓)</button>
+      </div>
+    </div>
+
+    <div class="scenario-results">
+      <div class="result-grid" id="result-cards">
+        <!-- injected by JS -->
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          25-Year Cumulative Cash Flow (£M)
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#4a90e2"></span>Cumulative</span>
+            <span><span class="legend-dot" style="background:rgba(255,255,255,0.15)"></span>Break-even</span>
+          </div>
+        </div>
+        <svg id="cashflow-chart" viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+        </svg>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">NPV Sensitivity: Commercial (8%) vs Social (3.5%)</div>
+        <svg id="npv-chart" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" width="100%">
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIABILITY COMPARISON -->
+<section id="viability" class="fade-in">
+  <div class="section-header">
+    <div class="section-tag">Policy Analysis</div>
+    <h2>The Viability Gap — and How to Close It</h2>
+    <p class="section-desc">Three analytical cases for Farm 2 (North Hoyle, 270 MW). The critical finding: non-price reforms are not optional enhancements — they are the essential mechanism to bridge the £161M commercial gap.</p>
+  </div>
+
+  <div class="viability-grid">
+    <div class="viability-card bad">
+      <div class="viability-scenario">Case 1 — Pre-2023</div>
+      <div class="viability-title">Historical Baseline<br>£55/MWh</div>
+      <div class="viability-row"><span class="viability-metric">Commercial NPV (8%)</span><span class="viability-npv npv-neg">−£355.8M</span></div>
+      <div class="viability-row"><span class="viability-metric">Social NPV (3.5%)</span><span class="viability-npv npv-neg">−£104.6M</span></div>
+      <div class="viability-row"><span class="viability-metric">IRR</span><span class="viability-npv">2.27%</span></div>
+      <div class="viability-row"><span class="viability-metric">Payback Period</span><span class="viability-npv">18.9 years</span></div>
+      <div class="viability-row"><span class="viability-metric">Commercial PI</span><span class="viability-npv">0.56</span></div>
+      <span class="viability-badge badge-bad">Unviable — Both fail</span>
+    </div>
+
+    <div class="viability-card mixed">
+      <div class="viability-scenario">Case 2 — Current</div>
+      <div class="viability-title">AR6 Price Support<br>£73/MWh</div>
+      <div class="viability-row"><span class="viability-metric">Commercial NPV (8%)</span><span class="viability-npv npv-neg">−£161.2M</span></div>
+      <div class="viability-row"><span class="viability-metric">Social NPV (3.5%)</span><span class="viability-npv npv-pos">+£191.8M</span></div>
+      <div class="viability-row"><span class="viability-metric">IRR</span><span class="viability-npv npv-warn">5.57%</span></div>
+      <div class="viability-row"><span class="viability-metric">Payback Period</span><span class="viability-npv">13.3 years</span></div>
+      <div class="viability-row"><span class="viability-metric">Commercial PI</span><span class="viability-npv">0.80</span></div>
+      <span class="viability-badge badge-mixed">Viability Gap — £161M shortfall</span>
+    </div>
+
+    <div class="viability-card good">
+      <div class="viability-scenario">Case 3 — With Reforms</div>
+      <div class="viability-title">£73/MWh + 20% CAPEX Reduction</div>
+      <div class="viability-row"><span class="viability-metric">Commercial NPV (8%)</span><span class="viability-npv npv-pos">+£26.8M</span></div>
+      <div class="viability-row"><span class="viability-metric">Social NPV (3.5%)</span><span class="viability-npv npv-pos">+£393.8M</span></div>
+      <div class="viability-row"><span class="viability-metric">IRR</span><span class="viability-npv npv-pos">8.38%</span></div>
+      <div class="viability-row"><span class="viability-metric">Payback Period</span><span class="viability-npv">10.3 years</span></div>
+      <div class="viability-row"><span class="viability-metric">Commercial PI</span><span class="viability-npv">1.04</span></div>
+      <span class="viability-badge badge-good">✓ Viable — Gap closed</span>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem" class="chart-card">
+    <div class="chart-title">Comparative NPV Across Three Scenarios (£M) — Commercial (8%) vs Social (3.5%)</div>
+    <svg id="compare-chart" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CARBON -->
+<section id="carbon" class="fade-in">
+  <div class="section-header">
+    <div class="section-tag">Environmental Impact</div>
+    <h2>Carbon & Climate Benefits</h2>
+    <p class="section-desc">Repowering five candidate farms delivers substantial and rapid carbon savings, far outpacing new-site development timelines.</p>
+  </div>
+
+  <div class="carbon-grid">
+    <div class="carbon-card">
+      <div class="carbon-icon">🌍</div>
+      <div class="carbon-value">640k+</div>
+      <div class="carbon-label">Annual CO₂ Avoided</div>
+      <div class="carbon-sub">Tonnes of CO₂ equivalent per year — equivalent to taking ~140,000 cars off UK roads annually</div>
+    </div>
+    <div class="carbon-card">
+      <div class="carbon-icon">⚡</div>
+      <div class="carbon-value">&lt;2</div>
+      <div class="carbon-label">Carbon Payback Period</div>
+      <div class="carbon-sub">Years to recover full embodied carbon of manufacturing and installation — one of the fastest of any energy technology</div>
+    </div>
+    <div class="carbon-card">
+      <div class="carbon-icon">📈</div>
+      <div class="carbon-value">+3.76</div>
+      <div class="carbon-label">Additional TWh/year (Scenario 1)</div>
+      <div class="carbon-sub">Enough clean electricity to power over 1 million average UK homes — from existing permitted seabed leases</div>
+    </div>
+    <div class="carbon-card">
+      <div class="carbon-icon">🔄</div>
+      <div class="carbon-value">19%</div>
+      <div class="carbon-label">Decommissioning Cost Reduction</div>
+      <div class="carbon-sub">Via materials recovery and circular economy practices — turbine components recycled or redeployed onshore</div>
+    </div>
+    <div class="carbon-card">
+      <div class="carbon-icon">🏗️</div>
+      <div class="carbon-value">258–915</div>
+      <div class="carbon-label">MW Capacity Range Added</div>
+      <div class="carbon-sub">From Scenario 2 (conservative, 258 MW) to Scenario 1 (full replacement, 915 MW) across five farms</div>
+    </div>
+    <div class="carbon-card">
+      <div class="carbon-icon">📅</div>
+      <div class="carbon-value">2030</div>
+      <div class="carbon-label">UK Clean Power Target</div>
+      <div class="carbon-sub">Repowering existing sites on proven leases is the fastest route to contributing to UK's legally binding net-zero targets</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-top:2rem">
+    <div class="chart-title">Scenario Comparison: Capacity & Annual Generation</div>
+    <svg id="capacity-chart" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POLICY BRIEF -->
+<section id="policy" class="fade-in">
+  <div class="section-header">
+    <div class="section-tag">Policy Recommendations</div>
+    <h2>Five Integrated Reforms</h2>
+    <p class="section-desc">These recommendations must be implemented as a package — they work synergistically. Regulatory reforms enable cost reduction; financial reforms improve cash flow; industrial strategy builds long-term UK capability.</p>
+  </div>
+
+  <div class="policy-grid">
+    <div class="policy-card">
+      <div class="policy-num">01</div>
+      <div class="policy-title">NPS Addendum for Repowering</div>
+      <div class="policy-action"><strong>Action:</strong> Amend the National Policy Statement to create a streamlined repowering consent track — reducing planning timelines from 4–6 years to under 2 years.</div>
+      <div class="policy-impact">Impact: Unlocks asset reuse savings; reduces development risk premium in CAPEX</div>
+    </div>
+    <div class="policy-card">
+      <div class="policy-num">02</div>
+      <div class="policy-title">Dedicated Repowering CfD Category</div>
+      <div class="policy-action"><strong>Action:</strong> Create a specific CfD allocation round for repowering projects, ensuring AR6's £73/MWh strike price is available with appropriate contract length for repowering economics.</div>
+      <div class="policy-impact">Impact: Provides revenue certainty required to attract private capital</div>
+    </div>
+    <div class="policy-card">
+      <div class="policy-num">03</div>
+      <div class="policy-title">Flexible Decommissioning Finance</div>
+      <div class="policy-action"><strong>Action:</strong> Allow existing decommissioning funds to be drawn down to offset repowering CAPEX, with phased re-provisioning over the new project's life.</div>
+      <div class="policy-impact">Impact: Reduces upfront capital requirement; directly addresses the £161M commercial viability gap</div>
+    </div>
+    <div class="policy-card">
+      <div class="policy-num">04</div>
+      <div class="policy-title">Circular Economy Industrial Strategy</div>
+      <div class="policy-action"><strong>Action:</strong> Establish a UK Offshore Wind Circular Economy Centre to develop standards, markets, and supply chains for repowered turbine components — blades, towers, foundations.</div>
+      <div class="policy-impact">Impact: Creates 15,000+ high-skilled jobs; 19% decommissioning cost reduction</div>
+    </div>
+    <div class="policy-card">
+      <div class="policy-num">05</div>
+      <div class="policy-title">System-Wide Preparation</div>
+      <div class="policy-action"><strong>Action:</strong> Commission forward-looking analysis of cumulative grid impacts, skills requirements, and supply chain capacity for a national repowering programme at scale.</div>
+      <div class="policy-impact">Impact: Ensures UK infrastructure and workforce ready for the 2030–2040 repowering wave</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem; background:linear-gradient(135deg, rgba(13,180,185,0.08), rgba(42,82,152,0.08)); border:1px solid rgba(13,180,185,0.2); border-radius:16px; padding:2rem;">
+    <div class="section-tag" style="margin-bottom:1rem">The Core Finding</div>
+    <p style="font-size:1.05rem; line-height:1.8; color:var(--text); max-width:900px;">
+      Government price support (£73/MWh CfD) successfully made repowering <em>socially</em> beneficial — Social NPV of <strong style="color:#38ef7d">+£191.8M</strong> — but this alone cannot attract private investment. With integrated reforms enabling a 20% CAPEX reduction, Commercial NPV flips from <strong style="color:#e84855">−£161.2M</strong> to <strong style="color:#38ef7d">+£26.8M</strong>. The viability gap is closeable. Policy action is the missing link.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>Anandadeep (PhD)</strong>University of Birmingham · BISCA Funded Research · July 2025<br>
+    <span style="margin-top:4px;display:block">Based on analysis of 45 operational UK offshore wind farms. Financial model: Farm 2 (North Hoyle) 270 MW case study.</span>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px">Research Deliverables</div>
+    <div>Full White Paper · ROI Calculator · Green Bond Template · Policy Briefs Suite</div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const FARMS_CURRENT = [
+  { id:'Farm 1', age:18.0, turbines:25, capacity:90,  cf:31.43, output:247.8 },
+  { id:'Farm 2', age:19.5, turbines:30, capacity:90,  cf:31.45, output:248.0 },
+  { id:'Farm 3', age:19.9, turbines:30, capacity:90,  cf:32.04, output:252.6 },
+  { id:'Farm 4', age:21.2, turbines:30, capacity:60,  cf:29.55, output:155.3 },
+  { id:'Farm 5', age:21.7, turbines:30, capacity:60,  cf:31.55, output:165.8 },
+];
+
+const FARMS_S1 = [
+  { id:'Farm 1', turbines:'25×9MW', capacity:225, output:832.6,  additional:584.8 },
+  { id:'Farm 2', turbines:'30×9MW', capacity:270, output:999.1,  additional:751.1 },
+  { id:'Farm 3', turbines:'30×9MW', capacity:270, output:999.1,  additional:746.5 },
+  { id:'Farm 4', turbines:'30×9MW', capacity:270, output:999.1,  additional:843.7 },
+  { id:'Farm 5', turbines:'30×9MW', capacity:270, output:999.1,  additional:833.2 },
+];
+
+const FARMS_S2 = [
+  { id:'Farm 1', turbines:'12×9MW', capacity:108, output:399.7, additional:151.9 },
+  { id:'Farm 2', turbines:'15×9MW', capacity:135, output:499.5, additional:251.5 },
+  { id:'Farm 3', turbines:'15×9MW', capacity:135, output:499.5, additional:246.9 },
+  { id:'Farm 4', turbines:'15×9MW', capacity:135, output:499.5, additional:344.2 },
+  { id:'Farm 5', turbines:'15×9MW', capacity:135, output:499.5, additional:333.7 },
+];
+
+// Financial model parameters (Farm 2, 270MW base)
+let activeScenario = 1;
+const BASE_CAPEX_S1 = 1305 * 3; // £M for full fleet... use Farm2 for detailed model
+const FARM2_BASE_CAPEX = 810; // £M
+const FARM2_OUTPUT = 999060; // MWh/year (270MW × 42.24% CF × 8760)
+const FARM2_CAPACITY = 270; // MW
+
+// ============================================================
+// FARM CARDS
+// ============================================================
+let farmTab = 'current';
+let selectedFarm = 1;
+
+function switchFarmTab(tab, el) {
+  farmTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderFarmCards();
+}
+
+function renderFarmCards() {
+  const container = document.querySelector('#farms-current .farms-grid');
+  const svgEl = document.getElementById('farm-chart');
+  container.innerHTML = '';
+
+  if (farmTab === 'current') {
+    FARMS_CURRENT.forEach((f, i) => {
+      const maxOutput = Math.max(...FARMS_CURRENT.map(x => x.output));
+      const pct = (f.output / maxOutput * 100).toFixed(0);
+      const selected = i === selectedFarm;
+      container.innerHTML += `
+        <div class="farm-card ${selected?'selected':''}" onclick="selectFarm(${i})">
+          <div class="farm-header">
+            <div class="farm-name">${f.id}</div>
+            <div class="farm-age">${f.age} years old</div>
+          </div>
+          <div class="farm-stats">
+            <div><div class="farm-stat-label">Turbines</div><div class="farm-stat-value">${f.turbines}</div></div>
+            <div><div class="farm-stat-label">Capacity</div><div class="farm-stat-value">${f.capacity} MW</div></div>
+            <div><div class="farm-stat-label">Cap. Factor</div><div class="farm-stat-value">${f.cf}%</div></div>
+          </div>
+          <div class="farm-bar">
+            <div class="farm-bar-label"><span>Annual Output</span><span>${f.output} GWh</span></div>
+            <div class="farm-bar-track"><div class="farm-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        </div>`;
+    });
+    renderFarmChartCurrent();
+  } else if (farmTab === 'scenario1') {
+    FARMS_S1.forEach((f, i) => {
+      const maxOutput = Math.max(...FARMS_S1.map(x => x.output));
+      const pct = (f.output / maxOutput * 100).toFixed(0);
+      container.innerHTML += `
+        <div class="farm-card">
+          <div class="farm-header">
+            <div class="farm-name">${f.id}</div>
+            <div class="farm-age" style="background:rgba(56,239,125,0.15);color:#38ef7d;border-color:rgba(56,239,125,0.25)">${f.turbines}</div>
+          </div>
+          <div class="farm-stats">
+            <div><div class="farm-stat-label">Capacity</div><div class="farm-stat-value">${f.capacity} MW</div></div>
+            <div><div class="farm-stat-label">Output</div><div class="farm-stat-value">${f.output} GWh</div></div>
+            <div><div class="farm-stat-label">Added</div><div class="farm-stat-value" style="color:#38ef7d">+${f.additional} GWh</div></div>
+          </div>
+          <div class="farm-bar">
+            <div class="farm-bar-label"><span>Projected Output (42.24% CF)</span><span>${f.output} GWh/yr</span></div>
+            <div class="farm-bar-track"><div class="farm-bar-fill animate-bar" style="width:${pct}%;background:linear-gradient(90deg,#38ef7d,#0db4b9)"></div></div>
+          </div>
+        </div>`;
+    });
+    renderFarmChartScenario(FARMS_S1, 1);
+  } else {
+    FARMS_S2.forEach((f, i) => {
+      const maxOutput = Math.max(...FARMS_S2.map(x => x.output));
+      const pct = (f.output / maxOutput * 100).toFixed(0);
+      container.innerHTML += `
+        <div class="farm-card">
+          <div class="farm-header">
+            <div class="farm-name">${f.id}</div>
+            <div class="farm-age" style="background:rgba(74,144,226,0.15);color:#4a90e2;border-color:rgba(74,144,226,0.25)">${f.turbines}</div>
+          </div>
+          <div class="farm-stats">
+            <div><div class="farm-stat-label">Capacity</div><div class="farm-stat-value">${f.capacity} MW</div></div>
+            <div><div class="farm-stat-label">Output</div><div class="farm-stat-value">${f.output} GWh</div></div>
+            <div><div class="farm-stat-label">Added</div><div class="farm-stat-value" style="color:#4a90e2">+${f.additional} GWh</div></div>
+          </div>
+          <div class="farm-bar">
+            <div class="farm-bar-label"><span>Projected Output (42.24% CF)</span><span>${f.output} GWh/yr</span></div>
+            <div class="farm-bar-track"><div class="farm-bar-fill animate-bar" style="width:${pct}%;background:linear-gradient(90deg,#4a90e2,#764ba2)"></div></div>
+          </div>
+        </div>`;
+    });
+    renderFarmChartScenario(FARMS_S2, 2);
+  }
+}
+
+function selectFarm(i) {
+  selectedFarm = i;
+  renderFarmCards();
+}
+
+function renderFarmChartCurrent() {
+  const svg = document.getElementById('farm-chart');
+  const W = 900, H = 240, pad = { l:60, r:20, t:30, b:50 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+  const maxVal = 280;
+  const farms = FARMS_CURRENT;
+  const bw = chartW / farms.length * 0.5;
+  const gap = chartW / farms.length;
+
+  let bars = '';
+  farms.forEach((f, i) => {
+    const x = pad.l + gap * i + gap * 0.25;
+    const bh = (f.output / maxVal) * chartH;
+    const y = pad.t + chartH - bh;
+    const col = i === selectedFarm ? '#0db4b9' : '#4a90e2';
+    bars += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${col}" opacity="${i===selectedFarm?1:0.6}"/>`;
+    bars += `<text x="${x + bw/2}" y="${y-8}" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="600">${f.output}</text>`;
+    bars += `<text x="${x + bw/2}" y="${H-10}" text-anchor="middle" fill="#8a9fc0" font-size="11">${f.id}</text>`;
+    bars += `<text x="${x + bw/2}" y="${H-24}" text-anchor="middle" fill="#8a9fc0" font-size="10">${f.cf}% CF</text>`;
+  });
+
+  // Grid lines
+  let grid = '';
+  [0,100,200].forEach(v => {
+    const y = pad.t + chartH - (v/maxVal)*chartH;
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    grid += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#8a9fc0" font-size="10">${v}</text>`;
+  });
+
+  svg.innerHTML = grid + bars;
+}
+
+function renderFarmChartScenario(data, sNum) {
+  const svg = document.getElementById('farm-chart');
+  const W = 900, H = 240, pad = { l:60, r:20, t:30, b:50 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+  const maxVal = sNum === 1 ? 1100 : 550;
+  const bw = chartW / data.length * 0.3;
+  const gap = chartW / data.length;
+  const col1 = sNum === 1 ? '#38ef7d' : '#4a90e2';
+  const col2 = sNum === 1 ? '#0db4b9' : '#764ba2';
+
+  let bars = '';
+  data.forEach((f, i) => {
+    const x = pad.l + gap * i + gap * 0.2;
+    const bh = (f.output / maxVal) * chartH;
+    const y = pad.t + chartH - bh;
+    const grad = `url(#g${sNum}${i})`;
+    bars += `<defs><linearGradient id="g${sNum}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col1}"/><stop offset="100%" stop-color="${col2}"/></linearGradient></defs>`;
+    bars += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${grad}" opacity="0.85"/>`;
+    bars += `<text x="${x + bw/2}" y="${y-8}" text-anchor="middle" fill="#e8f0fe" font-size="11" font-weight="600">${f.output}</text>`;
+    bars += `<text x="${x + bw/2}" y="${H-10}" text-anchor="middle" fill="#8a9fc0" font-size="11">${f.id}</text>`;
+    bars += `<text x="${x + bw/2}" y="${H-24}" text-anchor="middle" fill="${col1}" font-size="10">+${f.additional}</text>`;
+  });
+
+  let grid = '';
+  [0, Math.round(maxVal/4), Math.round(maxVal/2), Math.round(maxVal*3/4)].forEach(v => {
+    const y = pad.t + chartH - (v/maxVal)*chartH;
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    grid += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#8a9fc0" font-size="10">${v}</text>`;
+  });
+
+  svg.innerHTML = grid + bars;
+}
+
+// ============================================================
+// FINANCIAL MODEL
+// ============================================================
+function setScenario(n, el) {
+  activeScenario = n;
+  document.querySelectorAll('.btn-group .btn-option').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  updateModel();
+}
+
+function setPreset(price, capexRed) {
+  document.getElementById('price-slider').value = price;
+  document.getElementById('capex-slider').value = capexRed;
+  updateModel();
+}
+
+function calcNPV(cashflows, rate) {
+  // cashflows[0] = initial investment (negative), rest = annual
+  return cashflows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);
+}
+
+function calcIRR(cashflows) {
+  let lo = -0.5, hi = 1.0;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    const npv = cashflows.reduce((a, cf, t) => a + cf / Math.pow(1 + mid, t), 0);
+    if (Math.abs(npv) < 100) return mid;
+    if (npv > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function updateModel() {
+  const price = +document.getElementById('price-slider').value;
+  const capexRed = +document.getElementById('capex-slider').value;
+
+  document.getElementById('price-display').textContent = `£${price}`;
+  document.getElementById('capex-display').textContent = `${capexRed}%`;
+
+  // Farm 2, Scenario 1 base
+  const capacityMW = activeScenario === 1 ? 270 : 135;
+  const outputMWh = capacityMW * 8760 * 0.4224;
+  const baseCAPEX = capacityMW * 3; // £M at £3M/MW
+  const capex = baseCAPEX * (1 - capexRed/100); // £M
+  const opex = capex * 0.015; // £M/yr
+  const revenue = (outputMWh * price) / 1e6; // £M/yr
+  const annualCF = revenue - opex; // £M/yr
+  const payback = capex / annualCF;
+
+  // Build cashflow array for 25 years
+  const cashflows = [-capex];
+  for (let t = 1; t <= 25; t++) cashflows.push(annualCF);
+
+  const npv8 = calcNPV(cashflows, 0.08);
+  const npv35 = calcNPV(cashflows, 0.035);
+  const irr = calcIRR(cashflows) * 100;
+  const pi8 = (npv8 + capex) / capex;
+
+  // Update result cards
+  const cards = document.getElementById('result-cards');
+  const npv8Class = npv8 >= 0 ? 'positive' : 'negative';
+  const npv35Class = npv35 >= 0 ? 'positive' : 'negative';
+  const irrClass = irr >= 8 ? 'positive' : irr >= 4 ? 'neutral' : 'negative';
+  const pbClass = payback <= 12 ? 'positive' : payback <= 16 ? 'neutral' : 'negative';
+
+  cards.innerHTML = `
+    <div class="result-card ${npv8Class}">
+      <div class="result-label" data-tip="Net Present Value at 8% discount (commercial)">Commercial NPV (8%)</div>
+      <div class="result-value">${npv8 >= 0 ? '+' : ''}£${npv8.toFixed(0)}M</div>
+      <div class="result-sub">${npv8 >= 0 ? '✓ Commercially viable' : '✗ Below required return'}</div>
+    </div>
+    <div class="result-card ${npv35Class}">
+      <div class="result-label" data-tip="Net Present Value at 3.5% (HM Treasury social rate)">Social NPV (3.5%)</div>
+      <div class="result-value">${npv35 >= 0 ? '+' : ''}£${npv35.toFixed(0)}M</div>
+      <div class="result-sub">${npv35 >= 0 ? '✓ Socially beneficial' : '✗ Socially unviable'}</div>
+    </div>
+    <div class="result-card ${irrClass}">
+      <div class="result-label" data-tip="Internal Rate of Return — must exceed 8% for private investment">IRR</div>
+      <div class="result-value">${irr.toFixed(2)}%</div>
+      <div class="result-sub">${irr >= 8 ? '✓ Exceeds 8% hurdle' : `✗ ${(8 - irr).toFixed(2)}pp below hurdle`}</div>
+    </div>
+    <div class="result-card ${pbClass}">
+      <div class="result-label" data-tip="Simple payback period in years">Payback Period</div>
+      <div class="result-value">${payback.toFixed(1)} yrs</div>
+      <div class="result-sub">Annual cash flow: £${annualCF.toFixed(1)}M</div>
+    </div>`;
+
+  renderCashflowChart(cashflows, capex);
+  renderNPVSensitivity(cashflows, price, capexRed);
+}
+
+function renderCashflowChart(cashflows, capex) {
+  const svg = document.getElementById('cashflow-chart');
+  const W = 800, H = 260, pad = { l:70, r:20, t:20, b:40 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+
+  // Cumulative
+  let cum = [];
+  let running = 0;
+  cashflows.forEach((cf, i) => {
+    running += cf;
+    cum.push({ t: i, v: running });
+  });
+
+  const minV = Math.min(...cum.map(d => d.v));
+  const maxV = Math.max(...cum.map(d => d.v));
+  const range = maxV - minV || 1;
+
+  function px(t) { return pad.l + (t / 25) * chartW; }
+  function py(v) { return pad.t + chartH - ((v - minV) / range) * chartH; }
+
+  let path = cum.map((d, i) => `${i===0?'M':'L'}${px(d.t)},${py(d.v)}`).join(' ');
+  const zeroY = py(0);
+
+  let gridLines = '';
+  const ticks = [minV, 0, maxV/2, maxV].filter((v,i,a) => a.indexOf(v)===i);
+  ticks.forEach(v => {
+    const y = py(v);
+    gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>`;
+    gridLines += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#8a9fc0" font-size="10">${v>=0?'+':''}${Math.round(v/1)*1 < 1000 ? Math.round(v) : (v/1000).toFixed(1)+'k'}</text>`;
+  });
+
+  // Year labels
+  let xLabels = '';
+  [0,5,10,15,20,25].forEach(t => {
+    xLabels += `<text x="${px(t)}" y="${H-5}" text-anchor="middle" fill="#8a9fc0" font-size="10">Yr ${t}</text>`;
+  });
+
+  // Zero line
+  const zeroLine = `<line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>`;
+
+  // Area fill
+  const areaPath = `${cum.map((d, i) => `${i===0?'M':'L'}${px(d.t)},${py(d.v)}`).join(' ')} L${px(25)},${zeroY} L${pad.l},${zeroY} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="cfGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a90e2" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#4a90e2" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    ${gridLines}
+    ${zeroLine}
+    <path d="${areaPath}" fill="url(#cfGrad)"/>
+    <path d="${path}" fill="none" stroke="#4a90e2" stroke-width="2.5" stroke-linejoin="round"/>
+    ${xLabels}
+    <text x="${px(12)}" y="${py(0)-10}" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="10">Break-even</text>
+  `;
+}
+
+function renderNPVSensitivity(cashflows, currentPrice, currentCapexRed) {
+  const svg = document.getElementById('npv-chart');
+  const W = 800, H = 200, pad = { l:70, r:20, t:20, b:40 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+
+  const prices = [40,50,55,60,65,70,73,80,90,100,110,120];
+  const capexRed = currentCapexRed;
+
+  const npv8s = prices.map(p => {
+    const capacity = activeScenario === 1 ? 270 : 135;
+    const outputMWh = capacity * 8760 * 0.4224;
+    const capex = capacity * 3 * (1 - capexRed/100);
+    const opex = capex * 0.015;
+    const revenue = (outputMWh * p) / 1e6;
+    const annualCF = revenue - opex;
+    const cfs = [-capex, ...Array(25).fill(annualCF)];
+    return cfs.reduce((a, cf, t) => a + cf / Math.pow(1.08, t), 0);
+  });
+
+  const npv35s = prices.map(p => {
+    const capacity = activeScenario === 1 ? 270 : 135;
+    const outputMWh = capacity * 8760 * 0.4224;
+    const capex = capacity * 3 * (1 - capexRed/100);
+    const opex = capex * 0.015;
+    const revenue = (outputMWh * p) / 1e6;
+    const annualCF = revenue - opex;
+    const cfs = [-capex, ...Array(25).fill(annualCF)];
+    return cfs.reduce((a, cf, t) => a + cf / Math.pow(1.035, t), 0);
+  });
+
+  const allVals = [...npv8s, ...npv35s];
+  const minV = Math.min(...allVals);
+  const maxV = Math.max(...allVals);
+  const range = maxV - minV || 1;
+
+  function px(i) { return pad.l + (i / (prices.length-1)) * chartW; }
+  function py(v) { return pad.t + chartH - ((v - minV) / range) * chartH; }
+
+  const path8 = npv8s.map((v, i) => `${i===0?'M':'L'}${px(i)},${py(v)}`).join(' ');
+  const path35 = npv35s.map((v, i) => `${i===0?'M':'L'}${px(i)},${py(v)}`).join(' ');
+  const zeroY = py(0);
+
+  let xLabels = '';
+  prices.forEach((p, i) => {
+    if (i % 2 === 0) xLabels += `<text x="${px(i)}" y="${H-5}" text-anchor="middle" fill="#8a9fc0" font-size="9">£${p}</text>`;
+  });
+
+  // Current price marker
+  const ci = prices.indexOf(currentPrice > 120 ? 120 : prices.reduce((p,v) => Math.abs(v - currentPrice) < Math.abs(p - currentPrice) ? v : p));
+  const markerX = ci >= 0 ? px(ci) : px(6);
+
+  svg.innerHTML = `
+    <line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+    <path d="${path35}" fill="none" stroke="#38ef7d" stroke-width="2" stroke-linejoin="round" opacity="0.8"/>
+    <path d="${path8}" fill="none" stroke="#4a90e2" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="${markerX}" y1="${pad.t}" x2="${markerX}" y2="${H-pad.b}" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+    ${xLabels}
+    <text x="${W-pad.r}" y="${py(npv8s[npv8s.length-1])+4}" fill="#4a90e2" font-size="10" text-anchor="end">Commercial 8%</text>
+    <text x="${W-pad.r}" y="${py(npv35s[npv35s.length-1])+4}" fill="#38ef7d" font-size="10" text-anchor="end">Social 3.5%</text>
+    <text x="${pad.l-8}" y="${zeroY+4}" fill="rgba(255,255,255,0.4)" font-size="9" text-anchor="end">0</text>
+  `;
+}
+
+// ============================================================
+// COMPARISON CHART
+// ============================================================
+function renderCompareChart() {
+  const svg = document.getElementById('compare-chart');
+  const W = 900, H = 260, pad = { l:70, r:20, t:30, b:50 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+
+  const scenarios = [
+    { label:'Historical\n£55/MWh', npv8: -355.8, npv35: -104.6 },
+    { label:'Current Policy\n£73/MWh', npv8: -161.2, npv35: 191.8 },
+    { label:'With Reforms\n£73+20%↓', npv8: 26.8, npv35: 393.8 },
+  ];
+
+  const allVals = scenarios.flatMap(s => [s.npv8, s.npv35]);
+  const minV = Math.min(...allVals, -50);
+  const maxV = Math.max(...allVals, 50);
+  const range = maxV - minV;
+
+  function py(v) { return pad.t + chartH - ((v - minV) / range) * chartH; }
+
+  const zeroY = py(0);
+  const colW = chartW / scenarios.length;
+  const bw = colW * 0.2;
+
+  let bars = '';
+  scenarios.forEach((s, i) => {
+    const cx = pad.l + colW * i + colW / 2;
+
+    // NPV8 bar
+    const y8a = Math.min(py(s.npv8), zeroY);
+    const h8 = Math.abs(py(s.npv8) - zeroY);
+    const col8 = s.npv8 >= 0 ? '#38ef7d' : '#e84855';
+    bars += `<rect x="${cx-bw-4}" y="${y8a}" width="${bw}" height="${h8}" rx="3" fill="${col8}" opacity="0.85"/>`;
+    bars += `<text x="${cx-bw/2-4}" y="${y8a - (s.npv8>=0?8:-18)}" text-anchor="middle" fill="${col8}" font-size="10" font-weight="600">${s.npv8>=0?'+':''}£${s.npv8}M</text>`;
+
+    // NPV35 bar
+    const y35a = Math.min(py(s.npv35), zeroY);
+    const h35 = Math.abs(py(s.npv35) - zeroY);
+    const col35 = s.npv35 >= 0 ? '#4a90e2' : '#fa709a';
+    bars += `<rect x="${cx+4}" y="${y35a}" width="${bw}" height="${h35}" rx="3" fill="${col35}" opacity="0.85"/>`;
+    bars += `<text x="${cx+bw/2+4}" y="${y35a - (s.npv35>=0?8:-18)}" text-anchor="middle" fill="${col35}" font-size="10" font-weight="600">${s.npv35>=0?'+':''}£${s.npv35}M</text>`;
+
+    // Label
+    const lines = s.label.split('\n');
+    bars += `<text x="${cx}" y="${H-25}" text-anchor="middle" fill="#e8f0fe" font-size="11" font-weight="600">${lines[0]}</text>`;
+    bars += `<text x="${cx}" y="${H-10}" text-anchor="middle" fill="#8a9fc0" font-size="10">${lines[1]}</text>`;
+  });
+
+  // Grid + zero
+  const gridY = [minV, 0, maxV/2, maxV].filter((v,i,a)=>a.indexOf(v)===i);
+  let grid = '';
+  gridY.forEach(v => {
+    const y = py(v);
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    grid += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#8a9fc0" font-size="9">${v>=0?'+':''}${Math.round(v)}</text>`;
+  });
+
+  // Zero line
+  grid += `<line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+
+  // Legend
+  const legend = `
+    <rect x="${pad.l}" y="5" width="10" height="10" rx="2" fill="#38ef7d"/>
+    <text x="${pad.l+14}" y="14" fill="#8a9fc0" font-size="10">Commercial NPV (8%)</text>
+    <rect x="${pad.l+140}" y="5" width="10" height="10" rx="2" fill="#4a90e2"/>
+    <text x="${pad.l+154}" y="14" fill="#8a9fc0" font-size="10">Social NPV (3.5%)</text>
+  `;
+
+  svg.innerHTML = grid + bars + legend;
+}
+
+// ============================================================
+// CAPACITY CHART
+// ============================================================
+function renderCapacityChart() {
+  const svg = document.getElementById('capacity-chart');
+  const W = 900, H = 260, pad = { l:70, r:20, t:30, b:50 };
+  const chartW = W - pad.l - pad.r;
+  const chartH = H - pad.t - pad.b;
+
+  const data = [
+    { label: 'Current State', capacity: 390, output: 1069.5, col: '#4a90e2' },
+    { label: 'Scenario 2\n(Optimised)', capacity: 648, output: 2397.7, col: '#764ba2' },
+    { label: 'Scenario 1\n(Full Repower)', capacity: 1305, output: 4828.8, col: '#38ef7d' },
+  ];
+
+  const maxC = 1400, maxO = 5200;
+  const bw = chartW / data.length * 0.25;
+  const gap = chartW / data.length;
+
+  let bars = '', labels = '';
+  data.forEach((d, i) => {
+    const cx = pad.l + gap * i + gap / 2;
+    const hC = (d.capacity / maxC) * chartH;
+    const hO = (d.output / maxO) * chartH;
+    const yC = pad.t + chartH - hC;
+    const yO = pad.t + chartH - hO;
+
+    bars += `<rect x="${cx - bw - 3}" y="${yC}" width="${bw}" height="${hC}" rx="3" fill="${d.col}" opacity="0.8"/>`;
+    bars += `<text x="${cx - bw/2 - 3}" y="${yC - 6}" text-anchor="middle" fill="${d.col}" font-size="11" font-weight="600">${d.capacity} MW</text>`;
+
+    bars += `<rect x="${cx + 3}" y="${yO}" width="${bw}" height="${hO}" rx="3" fill="${d.col}" opacity="0.4"/>`;
+    bars += `<text x="${cx + bw/2 + 3}" y="${yO - 6}" text-anchor="middle" fill="${d.col}" font-size="11" font-weight="600">${(d.output/1000).toFixed(2)} TWh</text>`;
+
+    const lines = d.label.split('\n');
+    labels += `<text x="${cx}" y="${H - 22}" text-anchor="middle" fill="#e8f0fe" font-size="11" font-weight="600">${lines[0]}</text>`;
+    if (lines[1]) labels += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#8a9fc0" font-size="10">${lines[1]}</text>`;
+  });
+
+  // grid
+  let grid = '';
+  [0, 500, 1000, 1400].forEach(v => {
+    const y = pad.t + chartH - (v / maxC) * chartH;
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>`;
+    grid += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#8a9fc0" font-size="9">${v} MW</text>`;
+  });
+
+  const legend = `
+    <rect x="${pad.l}" y="5" width="10" height="10" rx="2" fill="#8a9fc0"/>
+    <text x="${pad.l+14}" y="14" fill="#8a9fc0" font-size="10">Installed Capacity (MW)</text>
+    <rect x="${pad.l+160}" y="5" width="10" height="10" rx="2" fill="#8a9fc0" opacity="0.4"/>
+    <text x="${pad.l+174}" y="14" fill="#8a9fc0" font-size="10">Annual Output (TWh)</text>
+  `;
+
+  svg.innerHTML = grid + bars + labels + legend;
+}
+
+// ============================================================
+// INTERSECTION OBSERVER — fade in
+// ============================================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// NAV active state
+const sections = document.querySelectorAll('section[id], div[id="overview"]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+
+sections.forEach(s => navObserver.observe(s));
+
+// ============================================================
+// INIT
+// ============================================================
+renderFarmCards();
+updateModel();
+renderCompareChart();
+renderCapacityChart();
+</script>
+</body>
+</html>
